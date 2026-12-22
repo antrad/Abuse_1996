@@ -4,6 +4,8 @@ Abuse README
 This is a fork of the Abuse SDL2 port from http://github.com/Xenoveritas/abuse,
 which itself is a fork of the Abuse SDL port from http://abuse.zoy.org.
 
+A [Playdate prototype](playdate/README.md) includes three playable sectors, crank aiming, build instructions and tests. The desktop build is unchanged.
+
 --------
 
 1. Introduction
