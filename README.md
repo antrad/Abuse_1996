@@ -1,10 +1,64 @@
-Abuse README
-============
+# Abuse for Playdate
+
+**v0.4 · Three-sector prototype · Lua** · [Build and play](playdate/README.md) · [Desktop instructions](#desktop-version)
+
+Run, jump and fire in one direction while aiming independently with the crank.
+This branch adapts part of Crack dot Com’s *Abuse* for the Playdate’s 400 × 240
+monochrome screen. The full campaign is still outside the scope of this build.
+
+| Sector | Objective |
+| --- | --- |
+| 01 · Service lift | Explore two floors of the original first level, restore power and open the security gate. |
+| 02 · Relay Hall | Cross three raised decks while fighting ground enemies and diving flyers. |
+| 03 · The Vault | Dodge the Warden’s shots and attack when its shield drops. |
+
+## Quick start
+
+With the [Playdate SDK](https://play.date/dev/) installed and `pdc` on your
+PATH, run these commands from the repository root on the `codex/playdate-port` branch.
+
+```sh
+cd playdate
+pdc source Abuse.pdx
+```
+
+Open `Abuse.pdx` in Playdate Simulator. The converted graphics and maps are
+included, so the build only needs the SDK. Use **Left/Right** to move, **A**
+to fire, **B** to jump and the **crank** to aim. Leave the crank docked to
+fire in the direction you face. At the first locked gate, stand on **LIFT**
+and press **Down**.
+
+## How we adapted the game
+
+1. **Extract the original data.** The [Python converter](playdate/convert.py)
+   reads the repository’s SPEC archives to recover the palette, tiles, character
+   poses and a section of [level01](data/levels/level01.spe).
+2. **Prepare the artwork offline.** The converter dithers scenery, outlines
+   sprites for contrast and exports monochrome images and collision grids.
+   Relay Hall and the Vault use new layouts built from the original tiles.
+3. **Rebuild gameplay in Lua.** The [Playdate runtime](playdate/source/main.lua)
+   handles movement, crank aiming, combat, lifts, switches, checkpoints and
+   synthesized sound. The original C++ engine and Lisp scripts remain in the
+   desktop project. The Playdate build runs independently of SDL.
+4. **Test the route.** [Gameplay tests](playdate/test.py) exercise the three
+   sectors with scripted inputs. The v0.4 route also passed in Playdate
+   Simulator with SDK 3.1.2. Physical hardware performance is still unverified.
+
+See the [Playdate guide](playdate/README.md) for controls, packaging, asset
+regeneration, tests and known limitations. Hardware feedback is particularly
+useful for crank comfort, visibility during scrolling and slowdowns in combat.
+Please include the build version, sector and steps to reproduce any issue.
+
+Original game and data credits are in [AUTHORS](AUTHORS) and [COPYING](COPYING).
+The Playdate prototype uses synthesized effects and omits the original soundtrack.
+
+## Desktop version
+
+The following documentation covers the existing desktop game. Its build and
+controls are unchanged.
 
 This is a fork of the Abuse SDL2 port from http://github.com/Xenoveritas/abuse,
 which itself is a fork of the Abuse SDL port from http://abuse.zoy.org.
-
-A [Playdate prototype](playdate/README.md) includes three playable sectors, crank aiming, build instructions and tests. The desktop build is unchanged.
 
 --------
 
